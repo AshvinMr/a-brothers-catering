@@ -1,0 +1,17 @@
+{
+  "name": "a-brothers-catering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Brothers Catering Service: secure booking site",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "admin": "node --disable-warning=ExperimentalWarning create-admin.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/test.js"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1"
+  }
+}

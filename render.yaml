@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: a-brothers-catering
+    runtime: node
+    plan: starter
+    buildCommand: "echo no build needed"
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_PATH
+        value: /var/data/app.db
+      - key: UPI_ID
+        value: ashla1401@okaxis
+      - key: UPI_NAME
+        value: A Brothers Catering Service
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_ID
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
