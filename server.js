@@ -646,9 +646,12 @@ setInterval(() => {
 
 process.on('unhandledRejection', e => console.error('[unhandledRejection]', e));
 if (require.main === module) {
-  server.listen(cfg.PORT, cfg.HOST, () => {
-    console.log(`A Brothers Catering Service running at ${cfg.BASE_URL} (listening on ${cfg.HOST}:${cfg.PORT})`);
-    console.log(`Online payments (Razorpay): ${RAZORPAY_ON ? 'ON' : 'OFF'} | UPI QR: ${UPI_ON ? 'ON' : 'OFF'} | Webhook: ${cfg.RAZORPAY_WEBHOOK_SECRET ? 'ON' : 'OFF'} | E-mail: ${cfg.SMTP_HOST ? 'ON' : 'OFF (reset links print to this log)'}`);
+  const port = Number(process.env.PORT || cfg.PORT || 3000);
+
+  server.listen(port, '0.0.0.0', () => {
+    console.log(`A Brothers Catering Service running on port ${port}`);
+    console.log(`E-mail: ${cfg.SMTP_HOST ? 'ON' : 'OFF'}`);
   });
 }
+
 module.exports = { server };
