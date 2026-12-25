@@ -29,7 +29,7 @@ const isUnique = e => e && /UNIQUE constraint/.test(e.message || '');
 // ---------------------------------------------------------------- static files (loaded into memory once)
 const crypto = require('node:crypto');
 const PUBLIC = path.join(__dirname, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const STATIC = new Map();
 for (const f of fs.readdirSync(PUBLIC)) {
   const ext = path.extname(f).toLowerCase();
