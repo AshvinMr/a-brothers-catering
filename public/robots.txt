@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a-brothers-catering.onrender.com/sitemap.xml
